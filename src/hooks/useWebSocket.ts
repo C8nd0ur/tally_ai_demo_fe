@@ -2,7 +2,7 @@ import { useEffect, useRef } from 'react';
 import { SESSION_ID } from '../lib/api';
 
 // const WS_URL = `ws://localhost:8000/api/v1/chat/ws/${SESSION_ID}`;
-const WS_URL = `ws://stgnexus.digit-tally.io/api/v1/tally/chat/ws/${SESSION_ID}`;
+const WS_URL = `wss://stgnexus.digit-tally.io/api/v1/tally/chat/ws/${SESSION_ID}`;
 
 
 type Handler = (data: Record<string, unknown>) => void;
