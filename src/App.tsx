@@ -1,12 +1,27 @@
 import { useState } from 'react';
+import { LogOut } from 'lucide-react';
 import TabBar, { type Tab } from './components/layout/TabBar';
 import ChatView  from './components/chat/ChatView';
 import VoiceView from './components/voice/VoiceView';
 import FAQsView  from './components/faqs/FAQsView';
 import ScanView  from './components/scan/ScanView';
+import SignInView from './components/auth/SignInView';
+import { getToken, clearToken } from './lib/auth';
 
 export default function App() {
-  const [tab, setTab] = useState<Tab>('chat');
+  const [tab,     setTab]     = useState<Tab>('chat');
+  const [authed,  setAuthed]  = useState(() => !!getToken());
+
+  const handleSignIn = () => setAuthed(true);
+
+  const handleSignOut = () => {
+    clearToken();
+    setAuthed(false);
+  };
+
+  if (!authed) {
+    return <SignInView onSuccess={handleSignIn} />;
+  }
 
   return (
     <div className="min-h-screen flex items-center justify-center p-4 md:p-6 bg-[#f0f4f2]">
@@ -23,9 +38,18 @@ export default function App() {
             <div className="text-sm font-medium text-[#111815]">Digit-Tally AI</div>
             <div className="text-[11px] text-[#5a6b65]">Accounting · Finance · Nigeria Tax</div>
           </div>
-          <div className="flex items-center gap-1.5 text-[11px] text-[#1D9E75]">
-            <span className="w-2 h-2 rounded-full bg-[#1D9E75]" />
-            Online
+          <div className="flex items-center gap-3">
+            <div className="flex items-center gap-1.5 text-[11px] text-[#1D9E75]">
+              <span className="w-2 h-2 rounded-full bg-[#1D9E75]" />
+              Online
+            </div>
+            <button
+              onClick={handleSignOut}
+              title="Sign out"
+              className="p-1.5 rounded-lg text-[#9aaba5] hover:text-[#c0392b] hover:bg-[#fff0f0] transition-colors"
+            >
+              <LogOut size={14} />
+            </button>
           </div>
         </div>
 

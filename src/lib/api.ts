@@ -1,13 +1,19 @@
+import { getToken } from './auth';
+
 export const BASE = 'https://stgnexus.digit-tally.io/api/v1/tally';
 export const API_KEY = 'dgt-anon-eyuwyiwuiwi';
 
 export const SESSION_ID = 'sess-' + Math.random().toString(36).slice(2, 10);
 
-export const headers = (extra: Record<string, string> = {}) => ({
-  'x-api-access-key': API_KEY,
-  'X-Session-Id': SESSION_ID,
-  ...extra,
-});
+export const headers = (extra: Record<string, string> = {}) => {
+  const token = getToken();
+  return {
+    'x-api-access-key': API_KEY,
+    'X-Session-Id': SESSION_ID,
+    ...(token ? { Authorization: `Bearer ${token}` } : {}),
+    ...extra,
+  };
+};
 
 // ── Chatbot ──────────────────────────────────────────────────────────────────
 
